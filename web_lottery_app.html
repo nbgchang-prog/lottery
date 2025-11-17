@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>簡易抽獎程式</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: #f7f7f7;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    #result {
+      font-size: 24px;
+      margin-top: 20px;
+      color: #d35400;
+      font-weight: bold;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #3498db;
+      color: white;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 抽獎程式</h1>
+  <button onclick="drawLottery()">開始抽獎</button>
+  <div id="result"></div>
+
+  <script>
+    const prizes = ["iPhone", "Switch", "AirPods", "禮券500元", "咖啡券", "再接再厲"];
+
+    function drawLottery() {
+      const randomIndex = Math.floor(Math.random() * prizes.length);
+      const result = prizes[randomIndex];
+      document.getElementById("result").innerText = "你抽到了：" + result;
+    }
+  </script>
+</body>
+</html>
